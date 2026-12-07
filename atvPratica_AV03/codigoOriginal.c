@@ -20,7 +20,8 @@ int getMenorValor(const int *const, const int);
 
 int getValor( int (*pF) (const int *, const int), const int *const, const int);
 
-typedef int (*Func)();
+//Nas versões de gcc atuais parênteses vazios passaram a significar void, assim é necessário especificar os tipos dos parâmetros
+typedef int (*Func)(const int *, const int);
 
 int main(int argc, char **argv){
 	
