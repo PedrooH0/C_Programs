@@ -1,17 +1,3 @@
-/*
- AUDITORIA DA FUNCAO randn  (Trabalho individual - AP03)
-
- Este programa tem um menu com 5 opcoes:
-   1 - testa rand()    -> o histograma deve ser PLANO
-   2 - testa soma12()  -> o histograma deve ser um SINO
-   3 - testa randn()   -> o histograma deve ser um SINO
-   4 - programa ORIGINAL da aula (preencherVetor com o operador %)
-   5 - programa CORRIGIDO (preencherVetor com divisao)
-
- Como compilar:  gcc auditoria.c -o auditoria -lm
- Como executar:  ./auditoria
-*/
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -21,42 +7,34 @@
 #define M_PI 3.14159265358979323846
 #endif
 
-#define MAX_ASTERISCOS 60   /* tamanho da maior barra do histograma */
-#define MAX_CLASSES 100     /* maximo de classes permitido */
+#define MAX_ASTERISCOS 60   
+#define MAX_CLASSES 100     
 
 
-/* ------------------------------------------------------------------
-   HISTOGRAMA
-   Recebe um vetor de inteiros, o seu tamanho e o numero de classes.
-   ------------------------------------------------------------------ */
 void histograma(int v[], int n, int classes) {
     int contagem[MAX_CLASSES] = {0};
     int menor = v[0];
     int maior = v[0];
 
-    /* 1) descobre o menor e o maior valor */
     for (int i = 0; i < n; i++) {
         if (v[i] < menor) menor = v[i];
         if (v[i] > maior) maior = v[i];
     }
 
-    /* 2) calcula a largura de cada classe (faixa) */
     double largura = (maior - menor + 1.0) / classes;
 
-    /* 3) conta quantos valores caem em cada classe */
+    
     for (int i = 0; i < n; i++) {
         int c = (int)((v[i] - menor) / largura);
         if (c >= classes) c = classes - 1;
         contagem[c]++;
     }
 
-    /* 4) acha a maior contagem (para escalar as barras) */
     int maiorContagem = 0;
     for (int c = 0; c < classes; c++) {
         if (contagem[c] > maiorContagem) maiorContagem = contagem[c];
     }
 
-    /* 5) imprime uma linha para cada classe */
     printf("\nHistograma (%d valores, %d classes, a maior barra tem %d asteriscos)\n\n",
            n, classes, MAX_ASTERISCOS);
     for (int c = 0; c < classes; c++) {
@@ -72,12 +50,6 @@ void histograma(int v[], int n, int classes) {
     printf("\n");
 }
 
-
-/* ------------------------------------------------------------------
-   GERADORES DE NUMEROS (todos com a mesma assinatura de rand)
-   ------------------------------------------------------------------ */
-
-/* Funcao dada no enunciado: soma 12 numeros uniformes. */
 int soma12(void) {
     double s = 0.0;
     for (int k = 0; k < 12; k++)
@@ -85,7 +57,6 @@ int soma12(void) {
     return (int)(s / 12.0 * RAND_MAX);
 }
 
-/* randn ORIGINAL da aula (copiado sem alteracoes). */
 int randn(void) {
     static int tem_reserva = 0;
     static double reserva;
@@ -98,13 +69,13 @@ int randn(void) {
         double u1, u2, r, ang;
         do {
             u1 = rand() / (RAND_MAX + 1.0);
-        } while (u1 <= 0.0);                 // evita log(0)
+        } while (u1 <= 0.0);                 
         u2 = rand() / (RAND_MAX + 1.0);
 
         r = sqrt(-2.0 * log(u1));
         ang = 2.0 * M_PI * u2;
-        z = r * cos(ang);                    // N(0,1)
-        reserva = r * sin(ang);              // segundo valor N(0,1), guardado
+        z = r * cos(ang);                    
+        reserva = r * sin(ang);              
         tem_reserva = 1;
     }
 
@@ -114,31 +85,18 @@ int randn(void) {
     return (int) v;
 }
 
-
-/* ------------------------------------------------------------------
-   preencherVetor
-   ------------------------------------------------------------------ */
-
-/* VERSAO ORIGINAL da aula: usa o resto da divisao (%) -> ESTA ERRADA
-   para o randn, porque destroi o formato de sino. */
 void preencherVetorOriginal(int *p, int t, int i, int q, int (*fg)(void)) {
     for (int k = 0; k < t; k++) {
         *(p + k) = i + fg() % q;
     }
 }
 
-/* VERSAO CORRIGIDA: transforma o valor de [0, RAND_MAX] em um valor de
-   [0, q-1] por proporcao (divisao), sem usar %. */
 void preencherVetorCorrigido(int *p, int t, int i, int q, int (*fg)(void)) {
     for (int k = 0; k < t; k++) {
         *(p + k) = i + (int)((double)fg() / ((double)RAND_MAX + 1.0) * q);
     }
 }
 
-
-/* ------------------------------------------------------------------
-   PROGRAMA PRINCIPAL
-   ------------------------------------------------------------------ */
 int main(void) {
     int opcao, n, classes, q, semente;
 
@@ -189,15 +147,14 @@ int main(void) {
     }
 
     if (opcao >= 1 && opcao <= 3) {
-        /* Testes dos geradores. Escolhe o gerador por ponteiro de funcao. */
+        
         int (*gerador)(void);
         if (opcao == 1) gerador = rand;
         else if (opcao == 2) gerador = soma12;
         else gerador = randn;
 
-        /* Os valores vao de 0 a RAND_MAX (numeros muito grandes).
-           Dividimos para que fiquem entre 0 e 99 (sem usar %). */
         int divisor = RAND_MAX / 100 + 1;
+
         for (int k = 0; k < n; k++) {
             v[k] = gerador() / divisor;
         }
