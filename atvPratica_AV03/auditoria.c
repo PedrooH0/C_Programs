@@ -144,22 +144,22 @@ int main(void) {
 
     printf("=== AUDITORIA DA FUNCAO randn ===\n\n");
     printf("Escolha o que deseja executar:\n");
-    printf("  1 - Testar rand()    (o histograma deve ser PLANO)\n");
-    printf("  2 - Testar soma12()  (o histograma deve ser um SINO)\n");
-    printf("  3 - Testar randn()   (o histograma deve ser um SINO)\n");
-    printf("  4 - Programa ORIGINAL da aula (preencherVetor com %%)\n");
-    printf("  5 - Programa CORRIGIDO (preencherVetor com divisao)\n");
+    printf("\t1 - Testar rand()    (o histograma deve ser PLANO)\n");
+    printf("\t2 - Testar soma12()  (o histograma deve ser um SINO)\n");
+    printf("\t3 - Testar randn()   (o histograma deve ser um SINO)\n");
+    printf("\t4 - Programa ORIGINAL da aula (preencherVetor com %%)\n");
+    printf("\t5 - Programa CORRIGIDO (preencherVetor com divisao)\n");
     printf("Digite o numero da opcao (1 a 5): ");
     scanf("%d", &opcao);
     if (opcao < 1 || opcao > 5) {
-        printf("Opcao invalida. Execute novamente e digite um numero de 1 a 5.\n");
+        printf("\nOpcao invalida. Execute novamente e digite um numero de 1 a 5.\n");
         return 1;
     }
 
-    printf("Quantidade de valores do vetor (use 10000 ou mais, maximo 1000000): ");
+    printf("\nQuantidade de valores do vetor (use 10000 ou mais, maximo 1000000): ");
     scanf("%d", &n);
     if (n < 1 || n > 1000000) {
-        printf("Quantidade invalida. Digite um valor entre 1 e 1000000.\n");
+        printf("\nQuantidade invalida. Digite um valor entre 1 e 1000000.\n");
         return 1;
     }
 
@@ -180,11 +180,7 @@ int main(void) {
         }
     }
 
-    printf("Semente do sorteio (digite 0 para usar a hora atual): ");
-    scanf("%d", &semente);
-    if (semente == 0) semente = (int)time(NULL);
-    srand(semente);
-    printf("Semente usada: %d (digite este valor para repetir o mesmo resultado)\n", semente);
+    srand(time(NULL));
 
     int *v = (int *)malloc(n * sizeof(int));
     if (v == NULL) {
