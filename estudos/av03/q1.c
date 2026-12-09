@@ -35,7 +35,7 @@ int main(int argc, char **argv){
     return 1;
   }
 
-  Produto *produtos = (Produto *) malloc(quant + sizeof(Produto));
+  Produto *produtos = (Produto *) malloc(quant * sizeof(Produto));
 
   if (produtos == NULL){
     puts("erro de alocação de memória\n");
