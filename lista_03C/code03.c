@@ -25,6 +25,7 @@ int main(){
 
     max1 = fabs(a - a1);
     aux = fabs(p - p1);
+    
     if(aux > max1){
       max1 = aux;
     }
